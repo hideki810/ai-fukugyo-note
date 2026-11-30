@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り｜40代からのAI副業ノート</title>
+  <meta name="description" content="介護施設の主任が、委員会の議事録づくりを「録音→文字起こし→Claudeで清書」の流れで回す実践の深掘り。約1時間かかっていた清書が約10分になった手順、4委員会の使い分け、録音の同意と情報の線引き、決まったことを改善アクションにつなげる回し方を整理しました。">
+  <meta property="og:title" content="介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り｜40代からのAI副業ノート">
+  <meta property="og:description" content="介護施設の主任が、委員会の議事録づくりを「録音→文字起こし→Claudeで清書」の流れで回す実践の深掘り。約1時間かかっていた清書が約10分になった手順、4委員会の使い分け、録音の同意と情報の線引き、決まったことを改善アクションにつなげる回し方を整理しました。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hideki810.github.io/ai-fukugyo-note/articles/gijiroku-ai-workflow.html">
+  <meta property="og:site_name" content="40代からのAI副業ノート">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="canonical" href="https://hideki810.github.io/ai-fukugyo-note/articles/gijiroku-ai-workflow.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://hideki810.github.io/ai-fukugyo-note/"},{"@type":"ListItem","position":2,"name":"AIツール・業務効率化","item":"https://hideki810.github.io/ai-fukugyo-note/ai-tools/"},{"@type":"ListItem","position":3,"name":"介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り","item":"https://hideki810.github.io/ai-fukugyo-note/articles/gijiroku-ai-workflow.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"介護AIおじさん","url":"https://hideki810.github.io/ai-fukugyo-note/about/"},"publisher":{"@type":"Organization","name":"40代からのAI副業ノート","url":"https://hideki810.github.io/ai-fukugyo-note/"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">40代からのAI副業ノート</a>
+      <nav aria-label="主要ナビゲーション">
+        <ul class="site-nav">
+          <li><a href="../tax/index.html">確定申告・会計</a></li>
+          <li><a href="../ai-tools/index.html">AIツール</a></li>
+          <li><a href="../care-work/index.html">介護の働き方</a></li>
+          <li><a href="../money/index.html">副業・お金</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper page article">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+        <li aria-current="page">介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り</li>
+      </ol>
+    </nav>
+
+    <article>
+      <p class="eyebrow">AIツール</p>
+      <h1>介護現場の議事録作成をAIで回す｜録音→文字起こし→Claudeで清書、約1時間が約10分になった深掘り</h1>
+      <p class="article-date">公開日：<time datetime="2026-11-30">2026年11月30日</time>／更新日：<time datetime="2026-11-30">2026年11月30日</time></p>
+      <aside class="pr-notice"><span class="badge-pr">PR</span>この記事にはPR（アフィリエイト広告）が含まれます。<a href="../pr-policy/index.html">広告ポリシー</a>をご確認ください。</aside>
+
+      <p class="lead">私は40代後半、大阪市で介護施設の主任（介護福祉士）として働きながら、フードデリバリーの配達とアフィリエイトの副業をしています。施設では褥瘡予防・事故防止・不適切ケア・ケアの質の4つの委員会を回しており、それぞれ月1回開催されます。議事録づくりは、月に4回ほど必ず発生する記録業務です。</p>
+      <p>以前の記事では、AI音声文字起こしを議事録づくりに取り入れた全体像を紹介しました（「<a href="./ai-voice-transcription-kaigo.html">介護業界の議事録・メモ作成にAI音声文字起こしは使える？</a>」）。今回はその深掘りです。録音から文字起こし、Claudeでの清書までの実際の手順と、委員会ごとの使い分け、録音の同意と情報の線引き、決まったことを改善アクションにつなげる回し方、そして記録作業を「型」にして楽にする考え方まで、運用の全体を整理します。</p>
+
+      <section class="key-points">
+        <p class="box-title">この記事で分かること</p>
+        <ul>
+          <li>録音から文字起こし、Claudeで議事録の形に整えるまでの実際の手順</li>
+          <li>Claudeへの頼み方（指示の型）</li>
+          <li>4つの委員会（褥瘡予防・事故防止・不適切ケア・ケアの質）ごとの使い分け</li>
+          <li>録音の同意取得と、利用者情報・施設名を入れない線引き</li>
+          <li>決まったこと・担当・期限を抜き出して改善アクションにつなげる回し方</li>
+          <li>手間がかかる記録作業を「型」にして次から楽にする考え方</li>
+        </ul>
+      </section>
+
+      <section class="conclusion-box">
+        <p class="box-title">結論</p>
+        <p>議事録づくりは「録音→文字起こし→Claudeで清書」の3段階に分け、指示とチェックを型にすることで、清書にかかる時間が約1時間から約10分になりました（私の実測）。便利さの前に、同意と情報の線引きを決めておくことが前提です。</p>
+      </section>
+
+      <nav class="toc" aria-label="目次">
+        <p class="box-title">目次</p>
+        <ol>
+          <li><a href="#sec-1">実際の手順：録音→文字起こし→Claudeで清書</a></li>
+          <li><a href="#sec-2">Claudeへの頼み方（指示の型）</a></li>
+          <li><a href="#sec-3">4つの委員会ごとの使い分け</a></li>
+          <li><a href="#sec-4">録音の同意取得と、利用者情報・施設名を入れない線引き</a></li>
+          <li><a href="#sec-5">決まったこと・担当・期限を抜き出して改善アクションにつなげる回し方</a></li>
+          <li><a href="#sec-6">記録作業を「型」にして次から楽にする考え方</a></li>
+          <li><a href="#sec-7">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="sec-1">実際の手順：録音→文字起こし→Claudeで清書</h2>
+      <p>私の議事録づくりの流れは、大きく3つの段階です。</p>
+      <table>
+<thead><tr><th>段階</th><th>やること</th><th>使うもの</th></tr></thead>
+<tbody>
+<tr><td>1. 録音する</td><td>会議の冒頭で同意を取ってから、会議全体を録音する</td><td>PLAUD NOTE（約2年半、月4回ほどの委員会で使用）</td></tr>
+<tr><td>2. 文字起こしする</td><td>録音データをテキストにする</td><td>PLAUD NOTEの文字起こし機能</td></tr>
+<tr><td>3. 清書する</td><td>文字起こしをもとに、Claudeで議事録の形に整える</td><td>Claude</td></tr>
+</tbody>
+</table>
+      <p>以前は、会議のあとに手書きのメモを見返しながら議事録を清書する作業に約1時間かかっていました。この流れに変えてからは、清書にかかる時間は約10分まで短縮できています。これは私の実測です。</p>
+      <p>時間の内訳として大きいのは、「白紙から文章を組み立てる作業」がなくなったことです。文字起こしが土台としてあるので、私の仕事は「Claudeが作った下書きを確認し、直すところだけ直す」ことに変わりました。会議中にメモを取る負担も減り、進行や意見の整理に集中しやすくなりました。</p>
+      <p>PLAUD NOTEの使い方の目安として、私は無料のStarterプラン（月300分の文字起こし）の枠内で使っています。委員会は4つがそれぞれ月1回なので、月に4回分の録音で枠に収まります。月300分という数字はPlaudの公式料金ページで確認しました。</p>
+      <p>ただ、最近は委員会以外の軽い打ち合わせも、こまめに録音してもっと活用したいと考えるようになりました。そうなると月300分の枠は足りなくなるので、有料プランへの切り替えを検討しています。有料プランの日本円での価格は、この記事では扱いません（未確認）。払う価値があるかは、別の記事で料金と使い方から検討します。</p>
+
+      <h2 id="sec-2">Claudeへの頼み方（指示の型）</h2>
+      <p>清書の段階で私がClaudeに頼んでいるのは、「文字起こしを議事録の形に整えること」です。指示の型は、大きく次の4つの要素でできています。</p>
+      <ol>
+        <li><strong>議事録の形に整える</strong>：日時・参加者・議題・話し合った内容・決まったことを、議事録として読める形に並べ替える。</li>
+        <li><strong>決まったこと・担当・期限を表に抜き出す</strong>：議事録の末尾に、決まったことと担当者と期限を一覧にした表を作る。</li>
+        <li><strong>利用者さんや個人を特定できる情報は入れない</strong>：文字起こしの中に固有名詞が出てきたら、議事録には載せず、伏せるか一般的な表現に置き換える。</li>
+        <li><strong>要約と全文を分ける</strong>：議事録として残すのは要約された形にし、文字起こしの全文そのものは議事録にしない。</li>
+      </ol>
+      <p>この4つの要素がそろっていると、Claudeが作る下書きはほぼそのまま使える形になります。逆に、このどれかが欠けると、あとで自分で手直しする量が増えます。</p>
+      <p>なお、この指示文（プロンプト）自体は、ChatGPTやGeminiで下書きを作って整えたものを使っています。プロンプトづくりはChatGPT・Gemini、できあがったプロンプトと文字起こしを渡して議事録を作成するのはClaude、という分担です。指示文の原文そのものは、ここには載せません。</p>
+
+      <h2 id="sec-3">4つの委員会ごとの使い分け</h2>
+      <p>施設で私が関わる委員会は、褥瘡予防・事故防止・不適切ケア・ケアの質の4つです。この4つすべてで、録音→文字起こし→Claudeで清書という同じ流れで議事録を作っています。ただし、委員会ごとに「議事録で何を残すか」は違います。</p>
+      <table>
+<thead><tr><th>委員会</th><th>議事録で残す中心</th><th>気をつける点</th></tr></thead>
+<tbody>
+<tr><td>褥瘡予防</td><td>予防策の共有と、取り組みの進み具合</td><td>個別のケースに触れるときは、利用者さんを特定できる情報を入れない</td></tr>
+<tr><td>事故防止</td><td>起きたことの振り返りと、再発防止のアクション・期限</td><td>決まった対策の担当と期限を必ず表に抜き出す</td></tr>
+<tr><td>不適切ケア</td><td>気づきの共有と、ケアの見直しの方針</td><td>個人を責める書き方にしない。仕組みの改善として書く</td></tr>
+<tr><td>ケアの質</td><td>日々のケアの振り返りと、改善の方向性</td><td>抽象的な感想で終わらせず、次にやることを具体的に残す</td></tr>
+</tbody>
+</table>
+      <p>共通しているのは、「決まったこと・担当・期限」を表で残すことです。委員会が違っても、この表があるかないかで、次回の会議までの動きが変わります。</p>
+
+      <h2 id="sec-4">録音の同意取得と、利用者情報・施設名を入れない線引き</h2>
+      <p>介護現場で録音を使う以上、同意と情報の扱いは最初に決めておく必要があります。私が守っている線引きは、次の4つです。</p>
+      <ul>
+        <li><strong>録音には参加者の同意を必ず取る</strong>：会議の冒頭で「議事録作成のために録音し、作成後にデータを確認・処理する」ことを伝え、参加者の同意を得てから録音を始めます。無断録音はしません。</li>
+        <li><strong>利用者さんの個人情報はAI処理に入れない</strong>：利用者さんのお名前や個人を特定できる情報は、文字起こしやClaudeへの入力に含めない運用です。委員会で個別のケースに触れる場合も、議事録に残すのは一般化した内容にします。</li>
+        <li><strong>施設名も入れない</strong>：施設名や、施設を特定できる情報も、AIへの入力には含めません。議事録そのものは施設内の文書として扱います。</li>
+        <li><strong>録音データは議事録が確定したら削除する</strong>：録音は議事録を作るための一時的な材料です。議事録の内容が確定したら、録音データは残さず削除します。</li>
+      </ul>
+      <p>この4つは、便利さよりも先に決めたルールです。録音とAIの処理はあくまで議事録の下書きづくりまでで、内容が正確か、表現に問題はないかを判断して清書を仕上げ、提出する責任はすべて人間が持ちます。数字、固有名詞、介護特有の専門用語は誤変換が起きやすいので、最後の目視チェックは省きません。</p>
+
+      <h2 id="sec-5">決まったこと・担当・期限を抜き出して改善アクションにつなげる回し方</h2>
+      <p>議事録を作るだけでは、委員会は回りません。私が大事にしているのは、議事録の末尾にある「決まったこと・担当・期限」の表を、次の会議までの動きにつなげることです。</p>
+      <p>回し方は、次の3つの流れです。</p>
+      <ol>
+        <li><strong>議事録の表で「次までにやること」を確認する</strong>：前回の議事録の表を見返し、期限が来ているものから進み具合を確認します。</li>
+        <li><strong>次の会議で進み具合を議題にする</strong>：期限を過ぎたものや、止まっているものがあれば、次の会議でそのまま議題にします。</li>
+        <li><strong>決まったことを次の表に引き継ぐ</strong>：新しく決まったことと、まだ終わっていないものを合わせて、次の議事録の表に載せます。</li>
+      </ol>
+      <p>この回し方ができていると、委員会で決めたことが「決めただけ」で終わりにくくなります。議事録は記録のためだけの文書ではなく、改善アクションを回すための道具だと思っています。</p>
+
+      <h2 id="sec-6">記録作業を「型」にして次から楽にする考え方</h2>
+      <p>議事録づくりで一番の負担は、「毎回ゼロから考えること」です。私がこの運用で楽になった理由は、記録作業を「型」にしたからです。型にしているのは、次の3つです。</p>
+      <ul>
+        <li><strong>議事録の形の型</strong>：日時・参加者・議題・話し合った内容・決まったこと・担当・期限・次回、という決まった並びで作る。並びが決まっていると、Claudeの下書きも毎回同じ形で出てきます。</li>
+        <li><strong>Claudeへの指示の型</strong>：前述の4つの要素（議事録の形に整える、決まったこと・担当・期限を表に抜き出す、個人情報を入れない、要約と全文を分ける）を、毎回同じ形で頼む。</li>
+        <li><strong>チェックの型</strong>：最後の目視チェックで見るポイントを決めておく。数字、日時、固有名詞、専門用語、決まったことの表の抜け漏れ、の順に確認する。</li>
+      </ul>
+      <p>型が決まっていると、2回目以降は「型に当てはめるだけ」になります。手間がかかる記録作業ほど、型にする価値があります。委員会の議事録以外でも、申し送りメモなど同じ型で回せる記録があれば、同じ考え方が使えます。</p>
+
+      <h2 id="sec-7">まとめ</h2>
+      <ul>
+        <li>議事録づくりは「録音→文字起こし→Claudeで清書」の3段階。清書にかかる時間は約1時間から約10分になった（私の実測）</li>
+        <li>Claudeへの指示の型は4つの要素。決まったこと・担当・期限を表に抜き出すことが要です</li>
+        <li>褥瘡予防・事故防止・不適切ケア・ケアの質の4つの委員会で、議事録で残す中心を使い分けています</li>
+        <li>録音の同意取得、利用者情報・施設名を入れない線引き、最後の目視チェックは外せません</li>
+        <li>議事録の末尾の表を次の会議まで引き継ぐことで、決めたことが改善アクションにつながります</li>
+        <li>記録作業は「議事録の形・指示・チェック」の3つの型にすると、次から楽になります</li>
+      </ul>
+
+      <div class="cta">
+        <span class="button-label">PR（広告リンク）</span>
+        <p>私が委員会の録音に使っているPLAUD NOTEの公式ページです。</p>
+        <a class="button" href="https://px.a8.net/svt/ejp?a8mat=4BGWQG+EJC3U2+5J4W+BW8O2&a8ejpredirect=https%3A%2F%2Fjp.plaud.ai%2Fproducts%2Fplaud-note-ai-voice-recorder" rel="nofollow sponsored noopener">PLAUD NOTE</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGWQG+EJC3U2+5J4W+BW8O2" alt="">
+        <p class="cta-microcopy">プラン内容や料金は変わることがあります。申し込む前に公式ページで最新の内容をご確認ください。</p>
+      </div>
+
+      <aside class="note-box">
+        <p>本記事は2026年11月時点の私の実践記録です。PLAUD NOTEのプラン内容（Starterプランは月300分の文字起こし）は、Plaudの公式料金ページで確認しました。料金やプランは変更される場合があるため、最新の情報は公式ページでご確認ください。</p>
+      </aside>
+
+      <section>
+        <h2>次に読む</h2>
+        <div class="related-grid">
+          <article class="card">
+            <span class="category-chip">AIツール</span>
+            <h3>介護業界の議事録・メモ作成にAI音声文字起こしは使える？実践して分かったメリットと注意点</h3>
+            <p>AI音声文字起こしを議事録づくりに取り入れた全体像を紹介した、深掘りの前編です。</p>
+            <a class="text-link" href="./ai-voice-transcription-kaigo.html">この記事を読む</a>
+          </article>
+          <article class="card">
+            <span class="category-chip">AIツール</span>
+            <h3>週1の委員会議事録に2年半。40代介護主任が語る「PLAUD NOTE」の精度と月300分の壁</h3>
+            <p>PLAUD NOTEを2年半使った実践レビュー。精度と、月300分の壁の実感をまとめました。</p>
+            <a class="text-link" href="./plaud-note-review.html">この記事を読む</a>
+          </article>
+          <article class="card">
+            <span class="category-chip">AIツール</span>
+            <h3>議事録が1時間→10分になった話と、次に試す録音のこと｜Notta Memoで確かめたいこと</h3>
+            <p>文字起こしの実践と、次に試す録音ツールの確認ポイントを整理した記事です。</p>
+            <a class="text-link" href="./notta-memo-checklist.html">この記事を読む</a>
+          </article>
+        </div>
+      </section>
+
+      <aside class="author-box">
+        <p class="eyebrow">Author</p>
+        <h2>この記事を書いた人：介護AIおじさん</h2>
+        <p>40代後半・大阪市在住。介護施設の主任として勤務する介護福祉士です。本業を持ちながら、実践したことと、申し込む前に調べたことを分けて記録しています。</p>
+        <p><a href="../about/index.html">プロフィール・運営者情報を見る</a></p>
+        <ul class="social-links">
+          <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+          <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p class="footer-title">40代からのAI副業ノート</p>
+      <p class="footer-intro">本業を持つ40代が、実践したAI活用・副業・確定申告を記録します。</p>
+      <nav aria-label="フッターナビ">
+        <ul class="footer-links">
+          <li><a href="../tax/index.html">確定申告・会計ソフト</a></li>
+          <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+          <li><a href="../care-work/index.html">介護の働き方・転職</a></li>
+          <li><a href="../money/index.html">副業・お金の実践記</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+          <li><a href="../pr-policy/index.html">広告ポリシー</a></li>
+          <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+          <li><a href="../contact/index.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <ul class="social-links">
+        <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+        <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="copyright">© 2026 40代からのAI副業ノート</p>
+    </div>
+  </footer>
+</body>
+</html>
