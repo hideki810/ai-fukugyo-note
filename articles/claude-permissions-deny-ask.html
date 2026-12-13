@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLAUDE.mdは助言、権限は法律｜AIに.envを読ませない設定を3台に入れた実践記録｜40代からのAI副業ノート</title>
+  <meta name="description" content="CLAUDE.mdの指示は助言で、settings.jsonの権限設定は強制。VM・Mac・Windowsの3台にdeny（.envとSSH鍵の読み取り禁止）とask（rm -rfと設定編集の確認）を入れ、ダミーファイルで実際に止まることを検証した記録。残る限界も正直に書きました。">
+  <meta property="og:title" content="PLAUD NOTEの有料プラン、払う価値があるか。月300分の壁を実践と公式料金で考える｜40代からのAI副業ノート">
+  <meta property="og:description" content="CLAUDE.mdの指示は助言で、settings.jsonの権限設定は強制。VM・Mac・Windowsの3台にdeny（.envとSSH鍵の読み取り禁止）とask（rm -rfと設定編集の確認）を入れ、ダミーファイルで実際に止まることを検証した記録。残る限界も正直に書きました。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hideki810.github.io/ai-fukugyo-note/articles/claude-permissions-deny-ask.html">
+  <meta property="og:site_name" content="40代からのAI副業ノート">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="canonical" href="https://hideki810.github.io/ai-fukugyo-note/articles/claude-permissions-deny-ask.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://hideki810.github.io/ai-fukugyo-note/"},{"@type":"ListItem","position":2,"name":"AIツール・業務効率化","item":"https://hideki810.github.io/ai-fukugyo-note/ai-tools/"},{"@type":"ListItem","position":3,"name":"PLAUD NOTEの有料プラン、払う価値があるか。月300分の壁を実践と公式料金で考える","item":"https://hideki810.github.io/ai-fukugyo-note/articles/claude-permissions-deny-ask.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline": "CLAUDE.mdは助言、権限は法律｜AIに.envを読ませない設定を3台に入れた実践記録","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"介護AIおじさん","url":"https://hideki810.github.io/ai-fukugyo-note/about/"},"publisher":{"@type":"Organization","name":"40代からのAI副業ノート","url":"https://hideki810.github.io/ai-fukugyo-note/"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">40代からのAI副業ノート</a>
+      <nav aria-label="主要ナビゲーション">
+        <ul class="site-nav">
+          <li><a href="../tax/index.html">確定申告・会計</a></li>
+          <li><a href="../ai-tools/index.html">AIツール</a></li>
+          <li><a href="../care-work/index.html">介護の働き方</a></li>
+          <li><a href="../money/index.html">副業・お金</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper page article">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+        <li aria-current="page">PLAUD NOTEの有料プラン、払う価値があるか。月300分の壁を実践と公式料金で考える</li>
+      </ol>
+    </nav>
+
+    <article>
+  <p class="eyebrow">AIツール</p>
+  <h1>CLAUDE.mdは助言、権限は法律｜AIに.envを読ませない設定を3台に入れた実践記録</h1>
+  <p class="article-date">2026年12月13日</p>
+
+  <p class="lead">大阪市で介護施設の主任（介護福祉士）として働きながら、副業でアフィリエイトをしている40代後半の私です。副業の作業ではClaude Codeを、VM・Mac・Windowsの3台で使っています。</p>
+  <p>2026年12月10日から11日にかけて、その3台すべてに、AIへ「読ませない」「勝手にやらせない」ための権限設定を入れました。やったことは地味です。秘密が入ったファイルの読み取りを禁止し、危険な削除や設定ファイルの編集では必ず確認を挟む。それだけです。</p>
+  <p>でも、この作業で一番大事だったのは設定そのものではなく、考え方の整理でした。<strong>CLAUDE.mdに書いた指示は「助言」で、settings.jsonの権限設定は「法律」</strong>。この区別がついていないと、「読むなと書いてあるから大丈夫」という思い込みで止まってしまいます。</p>
+
+  <div class="key-points">
+   <p class="key-points-title">この記事で分かること</p>
+   <ul>
+    <li>CLAUDE.mdの指示と、権限設定（deny／ask／allow）の違い</li>
+    <li>3台に入れた設定の中身（.envとSSH鍵の読み取り禁止、rm -rfと設定編集の確認）</li>
+    <li>設定が本当に効くかを、ダミーファイルで実地検証した話</li>
+    <li>WindowsにはGit Guardrailsフックも入れ、危険なgitコマンドを止めた話</li>
+    <li>それでも残る限界（denyが効かない範囲）を正直に書く</li>
+   </ul>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+   <p class="toc-title">目次</p>
+   <ol>
+    <li><a href="#sec-1">CLAUDE.mdは「お願い」、権限は「強制」</a></li>
+    <li><a href="#sec-2">入れた設定：denyとask</a></li>
+    <li><a href="#sec-3">3台への展開と、実地検証</a></li>
+    <li><a href="#sec-4">WindowsにはGit Guardrailsフックも入れた</a></li>
+    <li><a href="#sec-5">正直に書く、残る限界</a></li>
+    <li><a href="#sec-6">まとめ</a></li>
+   </ol>
+  </nav>
+
+  <h2 id="sec-1">CLAUDE.mdは「お願い」、権限は「強制」</h2>
+  <p>Claude Codeには、プロジェクトや自分の作業ルールを書くCLAUDE.mdがあります。私もここに「秘密情報は読まないこと」のようなルールを書いていました。</p>
+  <p>ただ、公式ドキュメントにははっきり書かれています。権限ルールはモデルではなくClaude Code自体が強制するもので、プロンプトやCLAUDE.mdの指示は「Claudeが何をしようとするか」に影響するだけで、Claude Codeが何を許可するかは変えない、と。</p>
+  <p>つまりCLAUDE.mdは、AIへのお願い・助言です。たいていは守ってくれますが、守るかどうかはAIの判断次第です。一方、settings.jsonの権限設定は、AIがやろうとした瞬間にツール側で止めます。判断の余地がありません。</p>
+  <p>介護の現場で例えるなら、CLAUDE.mdは「申し送り」で、権限設定は「鍵のかかった保管庫」です。申し送りは大事ですが、薬や貴重品の管理を申し送りだけで済ませる人はいません。AIに任せる範囲が広がるほど、「お願い」と「仕組み」を分ける必要が出てきます。</p>
+
+  <h2 id="sec-2">入れた設定：denyとask</h2>
+  <p>権限ルールには3種類あります。公式ドキュメントの定義は次のとおりです。</p>
+  <ul>
+   <li><strong>allow</strong>：確認なしで実行してよい</li>
+   <li><strong>ask</strong>：実行前に必ず確認する</li>
+   <li><strong>deny</strong>：実行を禁止する</li>
+  </ul>
+  <p>判定はdeny→ask→allowの順で、最初に一致したルールで決まります。denyが最優先なので、どこかで許可していても、denyに当たれば止まります。</p>
+  <p>私が3台に入れたのは、次の2層です。</p>
+  <h3>deny（読ませない）</h3>
+  <ul>
+   <li><code>.env</code>ファイルの読み取り禁止</li>
+   <li><code>.env.*</code>（<code>.env.local</code>のような派生ファイル）の読み取り禁止</li>
+   <li><code>~/.ssh</code>（SSH鍵の置き場）の読み取り禁止</li>
+  </ul>
+  <p><code>.env</code>にはAPIキーなどの秘密が入ります。AIがエラーを調べる過程で、作業フォルダ内の<code>.env</code>を何気なく開いてしまう、というのは十分起こり得ます。読めば、その内容が会話の文脈に入ります。だから「読まないで」とお願いするのではなく、読み取り自体を禁止しました。</p>
+  <h3>ask（勝手にやらせない）</h3>
+  <ul>
+   <li><code>rm -rf</code>（再帰的な強制削除）は実行前に確認</li>
+   <li><code>~/.claude</code>（Claude Code自体の設定）の編集は実行前に確認</li>
+  </ul>
+  <p>削除と設定変更は、間違えると取り返しがつきにくい操作です。禁止まではしませんが、必ず人間の確認を挟む形にしました。設定ファイルの編集に確認を挟むのは、AIが自分の権限設定を自分で緩めてしまう、という事態を防ぐ意味もあります。</p>
+
+  <h2 id="sec-3">3台への展開と、実地検証</h2>
+  <p>設定は、2026年12月10日にVMとMacへ入れ、翌12月11日の朝にWindowsにも同じ設定を入れました。これで3台とも、ほぼ同じ守りになりました。</p>
+  <p>ここで大事にしたのが、<strong>入れただけで終わらせず、実際に止まるか確かめる</strong>ことです。</p>
+  <ul>
+   <li>中身がダミーの<code>.env</code>ファイルを用意して読ませようとし、読み取りが拒否されることを確認した</li>
+   <li><code>rm -rf</code>が確認なしに実行されず、止まることを確認した</li>
+  </ul>
+  <p>設定ファイルは、書いたつもりでも効いていないことがあります。書き方の間違い、置き場所の間違い、優先順位の勘違い。だから「止まるはず」ではなく「止まった」を見てから完了にしました。これは、避難訓練で実際に消火器を触ってみるのと同じ感覚です。</p>
+
+  <h2 id="sec-4">WindowsにはGit Guardrailsフックも入れた</h2>
+  <p>Windowsでは、同じ日にGit Guardrailsというフックも導入しました。これは、危険なgitコマンドを実行前に遮断する仕組みです。<code>git push</code>で実際にBLOCKEDと表示され、終了コード2で止まることを実地確認しました。</p>
+  <p>公式ドキュメントでも、PreToolUseフックが終了コード2で終わると、権限ルールの判定より前にツール呼び出しが止まると説明されています。権限設定（deny／ask）とフックは、重ねて使える二重の守りです。</p>
+
+  <h2 id="sec-5">正直に書く、残る限界</h2>
+  <p>ここまで書くと「これで安全」と言いたくなりますが、限界もあります。</p>
+  <p>私の検証でも確認したとおり、Readのdenyは読み取りツールに対する禁止です。公式ドキュメントの説明では、Read／EditのdenyはClaude Codeの組み込みファイルツールと、<code>cat</code>や<code>head</code>のような認識できるBashのファイルコマンドには適用されますが、PythonやNodeのスクリプトが自分でファイルを開くような、間接的な読み取りには適用されません。</p>
+  <p>つまり、<code>.env</code>を直接読むのは止められても、スクリプト経由で読む経路までは、この設定だけでは塞げません。OSレベルで全プロセスから遮断するには、サンドボックス機能の併用が公式でも案内されています。</p>
+  <p>だから私の受け止めは、「これで完全」ではなく「一番起こりやすい事故（何気なく開いてしまう）は仕組みで止めた。残りの経路は限界として把握しておく」です。限界を知らないまま安心するのが、一番危ないと思います。</p>
+
+  <h2 id="sec-6">まとめ</h2>
+  <ul>
+   <li>CLAUDE.mdの指示は助言で、守るかどうかはAIの判断次第。権限設定はClaude Codeが強制する「法律」</li>
+   <li>2026年12月10〜11日、VM・Mac・Windowsの3台にdeny（.env／.env.*／~/.sshの読み取り禁止）とask（rm -rf／~/.claude編集の確認）を入れた</li>
+   <li>ダミーの.envが読めないこと、rm -rfが止まることを実地検証してから完了にした</li>
+   <li>WindowsではGit Guardrailsフックも入れ、git pushがBLOCKED・終了コード2で止まることを確認した</li>
+   <li>限界も残る：スクリプト経由の間接的な読み取りはdenyの対象外で、OSレベルの遮断にはサンドボックスの併用が要る</li>
+  </ul>
+  <p>AIに任せる範囲を広げるほど、「お願い」で済ませる部分と「仕組み」で止める部分を分けることが効いてきます。まずは秘密ファイルの読み取り禁止から。設定して、ダミーで止まることを確かめる。そこまでやって、初めて守りになります。</p>
+  <div class="note-box">
+   <p>権限の仕様はClaude Code公式ドキュメント「Configure permissions」で2026年12月11日に確認した内容です。設定と検証は、2026年12月10日にVM・Mac、12月11日にWindowsで実際に行った記録です。</p>
+  </div>
+
+  <section class="related">
+   <h2>次に読む</h2>
+   <div class="related-grid">
+    <a class="related-card" href="./claude-skills-teikei.html">
+     <span class="related-cat">AIツール</span>
+     <span class="related-title">ClaudeのSkillsを自分の定型作業に入れてみた｜議事録清書と記事の下書きで、型がぶれなくなった話</span>
+    </a>
+    <a class="related-card" href="./kaigo-kiroku-ai-senhiki.html">
+     <span class="related-cat">介護</span>
+     <span class="related-title">介護の記録仕事にAIを使う前に決めた線引き｜入居者の情報を入れないための運用ルール</span>
+    </a>
+    <a class="related-card" href="./claude-virtual-office-case.html">
+     <span class="related-cat">AIツール</span>
+     <span class="related-title">Claudeに副業の事務を任せる「バーチャルオフィス」の実践記録</span>
+    </a>
+   </div>
+  </section>
+
+      <aside class="author-box">
+        <p class="eyebrow">Author</p>
+        <h2>この記事を書いた人：介護AIおじさん</h2>
+        <p>40代後半・大阪市在住。介護施設の主任として勤務する介護福祉士です。本業を持ちながら、実践したことと、申し込む前に調べたことを分けて記録しています。</p>
+        <p><a href="../about/index.html">プロフィール・運営者情報を見る</a></p>
+        <ul class="social-links">
+          <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+          <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p class="footer-title">40代からのAI副業ノート</p>
+      <p class="footer-intro">本業を持つ40代が、実践したAI活用・副業・確定申告を記録します。</p>
+      <nav aria-label="フッターナビ">
+        <ul class="footer-links">
+          <li><a href="../tax/index.html">確定申告・会計ソフト</a></li>
+          <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+          <li><a href="../care-work/index.html">介護の働き方・転職</a></li>
+          <li><a href="../money/index.html">副業・お金の実践記</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+          <li><a href="../pr-policy/index.html">広告ポリシー</a></li>
+          <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+          <li><a href="../contact/index.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <ul class="social-links">
+        <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+        <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="copyright">© 2026 40代からのAI副業ノート</p>
+    </div>
+  </footer>
+</body>
+</html>
