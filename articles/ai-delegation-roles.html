@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIに仕事を任せる分担を決めた｜判断はClaude、実行はGemini、難所はCodexで回す副業の運用記録｜40代からのAI副業ノート</title>
+  <meta name="description" content="副業の定型業務をAIに任せる3役分担（計画・実行・検証）の運用記録。作る役と点検する役を分け、検証を通るまで実ファイルに反映しない順番、完了確認は「成果物→成功の記録→終了コード」、施設情報は委任に流さない線引きをまとめました。">
+  <meta property="og:title" content="AIに仕事を任せる分担を決めた｜判断はClaude、実行はGemini、難所はCodexで回す副業の運用記録">
+  <meta property="og:description" content="副業の定型業務をAIに任せる3役分担（計画・実行・検証）の運用記録。作る役と点検する役を分け、検証を通るまで実ファイルに反映しない順番、完了確認は「成果物→成功の記録→終了コード」、施設情報は委任に流さない線引きをまとめました。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hideki810.github.io/ai-fukugyo-note/articles/ai-delegation-roles.html">
+  <meta property="og:site_name" content="40代からのAI副業ノート">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="canonical" href="https://hideki810.github.io/ai-fukugyo-note/articles/ai-delegation-roles.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://hideki810.github.io/ai-fukugyo-note/"},{"@type":"ListItem","position":2,"name":"AIツール・業務効率化","item":"https://hideki810.github.io/ai-fukugyo-note/ai-tools/"},{"@type":"ListItem","position":3,"name":"PLAUD NOTEの有料プラン、払う価値があるか。月300分の壁を実践と公式料金で考える","item":"https://hideki810.github.io/ai-fukugyo-note/articles/ai-delegation-roles.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline": "AIに仕事を任せる分担を決めた｜判断はClaude、実行はGemini、難所はCodexで回す副業の運用記録","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Person","name":"介護AIおじさん","url":"https://hideki810.github.io/ai-fukugyo-note/about/"},"publisher":{"@type":"Organization","name":"40代からのAI副業ノート","url":"https://hideki810.github.io/ai-fukugyo-note/"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">40代からのAI副業ノート</a>
+      <nav aria-label="主要ナビゲーション">
+        <ul class="site-nav">
+          <li><a href="../tax/index.html">確定申告・会計</a></li>
+          <li><a href="../ai-tools/index.html">AIツール</a></li>
+          <li><a href="../care-work/index.html">介護の働き方</a></li>
+          <li><a href="../money/index.html">副業・お金</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper page article">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="../index.html">トップ</a></li>
+        <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+        <li aria-current="page">PLAUD NOTEの有料プラン、払う価値があるか。月300分の壁を実践と公式料金で考える</li>
+      </ol>
+    </nav>
+
+    <article>
+  <p class="eyebrow">AIツール</p>
+  <h1>AIに仕事を任せる分担を決めた｜判断はClaude、実行はGemini、難所はCodexで回す副業の運用記録</h1>
+  <p class="article-date">2026年12月17日</p>
+
+  <p class="lead">大阪市で介護施設の主任（介護福祉士）として働きながら、副業でAIツールの実践記録を書いている40代後半の私です。副業の作業では、Claude、Gemini、Codexという複数のAIを使っています。</p>
+  <p>最初は「そのとき手が空いているAIに全部やらせる」形でした。ところが、それだと困ることが出てきました。計画を立てたAIがそのまま実行し、自分で「できました」と報告する。報告を信じて次へ進むと、後で間違いが見つかる。結局、確認の手間が増えて、速くなった気がしないのです。</p>
+  <p>そこで2026年12月3日に、役割分担を決めました。計画・実行・検証を分け、最後の判断と統合は1か所に集める。この記事は、その分担の中身と、実際に回してみて分かったことをまとめた記録です。</p>
+
+  <div class="key-points">
+   <p class="key-points-title">この記事で分かること</p>
+   <ul>
+    <li>計画・実行・検証を分ける3役分担の中身</li>
+    <li>「作ったAIに、自分の成果物を合格させる」形をやめた理由</li>
+    <li>検証を通るまで実ファイルに反映しない、という順番</li>
+    <li>委任に流さない情報の線引き</li>
+   </ul>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+   <p class="toc-title">目次</p>
+   <ol>
+    <li><a href="#sec-1">分担はこう決めた</a></li>
+    <li><a href="#sec-2">検証を通るまで、実物に触らない</a></li>
+    <li><a href="#sec-3">委任のときに渡すもの、渡さないもの</a></li>
+    <li><a href="#sec-4">回してみて分かったこと</a></li>
+    <li><a href="#sec-5">まとめ</a></li>
+   </ol>
+  </nav>
+
+  <h2 id="sec-1">分担はこう決めた</h2>
+  <p>私の運用では、仕事を次の3役に分けています。</p>
+  <ul>
+   <li><strong>計画</strong>：作業の進め方、調べる範囲、完成の基準を先に決める役</li>
+   <li><strong>実行</strong>：調べる、集計する、下書きを作る、コードを書くといった実作業の役</li>
+   <li><strong>検証</strong>：出来上がったものを、基準と照らして点検する役</li>
+  </ul>
+  <p>そして、最終検証と統合——つまり「これを採用して、実ファイルや公開物に反映してよいか」を決める役は、Claudeに集めています。判断の窓口を1つにしておくと、途中で方針がぶれません。</p>
+  <p>道具の割り当ては、現時点ではこうなっています。計画と実行と検証はGemini系のモデルを使い分け（計画・実行・検証で、それぞれ別のモデルを指定しています）、難しいコードと「別の視点での意見がほしい」ときはCodexに回します。モデル名や料金体系は変わりやすいので、この記事では名前の細部より「役を分ける」という形のほうを主役にします。</p>
+  <p>大事なのは、どのAIが優秀かではなく、<strong>作る役と点検する役を同じにしない</strong>ことです。これは介護の現場でも同じで、記録を書いた本人がそのまま最終確認までやると、見落としが残ります。ダブルチェックは、人の仕事でもAIの仕事でも効きます。</p>
+
+  <h2 id="sec-2">検証を通るまで、実物に触らない</h2>
+  <p>分担を決めただけでは不十分で、順番も決めました。</p>
+  <ol>
+   <li>計画役が、完成の基準を先に書く（誰向けか、何を入れるか、何を入れてはいけないか）</li>
+   <li>実行役が作業し、成果物と「何をしたか」の記録を出す</li>
+   <li>検証役が、基準と照らして点検し、指摘を出す</li>
+   <li>指摘を直してから、最終判断役が実ファイルへ反映する</li>
+  </ol>
+  <p>ポイントは、検証が終わるまで実物（公開する記事、実際に使うファイル）を書き換えないことです。先に実物を触ってしまうと、間違いが混ざった状態が「正」になってしまい、後から直す範囲が分からなくなります。</p>
+  <p>もう1つ、完了の確認の順番も決めています。<strong>成果物があるか → 成功した記録があるか → 終了コード</strong>の順で見ます。「エラーなく終わった」という報告だけでは成功とは言いません。実際に、ビルドが通ったという報告を受けて確認したら、中身が期待と違う形になっていたことがありました。だから、コードなら実行して確かめる、画面なら実際に開いて見る、というところまでを検証に入れています。</p>
+
+  <h2 id="sec-3">委任のときに渡すもの、渡さないもの</h2>
+  <p>役を分けると、役のあいだで受け渡しが発生します。ここで私が決めているのは2つです。</p>
+  <p>1つ目は、<strong>1つの仕事単位で、その都度渡す</strong>こと。定期実行や自動巡回に組み込んで放置する形にはしていません。渡す内容と受け取る結果を、その都度自分で見られる範囲に保つためです。</p>
+  <p>2つ目は、<strong>流さない情報の線引き</strong>です。職場の施設や利用者に関わる内容は、委任の経路には一切流しません。これは<a href="./kaigo-kiroku-ai-senhiki.html">以前の記事で書いた「介護の記録仕事にAIを使う前に決めた線引き」</a>と同じ考え方で、副業の作業と施設の仕事は、使うAIの経路から分けてあります。AIに読ませない・勝手にやらせないための権限設定の話は、<a href="./claude-permissions-deny-ask.html">「CLAUDE.mdは助言、権限は法律」</a>にまとめています。</p>
+  <p>また、委任するときの指示文には、毎回同じ締めを付けています。事実と推測を分けて未確認を明示すること、前提をまず疑うこと、最後に自己監査すること、未完了を完了と報告しないこと。定型にしておくと、受け取る側の報告の形がそろい、検証がしやすくなります。</p>
+
+  <h2 id="sec-4">回してみて分かったこと</h2>
+  <p>分担を決めてから約2週間。感じている変化は3つあります。</p>
+  <p>1つ目は、<strong>手戻りの場所が早くなった</strong>ことです。計画の段階で基準が書いてあるので、「そもそも何を作る話だったか」で迷う時間が減りました。</p>
+  <p>2つ目は、<strong>報告を鵜呑みにしなくて済む</strong>ことです。検証役が別にいるので、実行役の「できました」は通過点にすぎません。自分の確認も、ゼロから見るのではなく、検証の指摘を起点に見られます。</p>
+  <p>3つ目は、逆に<strong>小さい仕事では分担が重い</strong>ことです。数分で終わる調べものまで3役に分けると、受け渡しの手間のほうが大きくなります。私の目安は、「間違えたときの直し直しが大きい仕事」だけ分担し、小さい仕事は1つのAIで完結させる、です。この線引きは運用しながら調整中です。</p>
+  <p>速さや正確さが何倍になった、といった数字は持っていません。測っていないものを数字で語らないのが、このブログの方針です。言えるのは、確認の順番が決まったことで、「どこまで確かめたか」を自分で説明できるようになった、ということです。</p>
+
+  <h2 id="sec-5">まとめ</h2>
+  <ul>
+   <li>計画・実行・検証の3役に分け、最終判断と統合は1か所（私の場合はClaude）に集める</li>
+   <li>作る役と点検する役を同じにしない。検証を通るまで実ファイルに反映しない</li>
+   <li>完了確認は「成果物→成功の記録→終了コード」の順。報告だけで成功と言わない</li>
+   <li>委任は1つの仕事単位でその都度渡し、施設・利用者に関わる内容は流さない</li>
+   <li>小さい仕事まで分けると重くなる。分担するのは、間違えたときの手戻りが大きい仕事</li>
+  </ul>
+  <p>AIを1つ増やすより、AI同士の役割を決めるほうが効く場面があります。まずは「作る役と点検する役を分ける」ことから。道具は後から入れ替えられますが、順番の決め方は残ります。</p>
+  <div class="note-box">
+   <p>材料は自分の実践記録です（2026年12月3日に3役分担を採用し、以降、副業の定型業務で運用中）。外部の料金・仕様の数字は本文で使っていません。</p>
+  </div>
+
+  <section class="related">
+   <h2>次に読む</h2>
+   <div class="related-grid">
+    <a class="related-card" href="./claude-permissions-deny-ask.html">
+     <span class="related-cat">AIツール</span>
+     <span class="related-title">CLAUDE.mdは助言、権限は法律｜AIに.envを読ませない設定を3台に入れた実践記録</span>
+    </a>
+    <a class="related-card" href="./claude-skills-teikei.html">
+     <span class="related-cat">AIツール</span>
+     <span class="related-title">Claude Skillsで定型業務を型にした実践記録</span>
+    </a>
+    <a class="related-card" href="./kaigo-kiroku-ai-senhiki.html">
+     <span class="related-cat">介護</span>
+     <span class="related-title">介護の記録仕事にAIを使う前に決めた線引き｜入居者の情報を入れないための運用ルール</span>
+    </a>
+   </div>
+  </section>
+
+      <aside class="author-box">
+        <p class="eyebrow">Author</p>
+        <h2>この記事を書いた人：介護AIおじさん</h2>
+        <p>40代後半・大阪市在住。介護施設の主任として勤務する介護福祉士です。本業を持ちながら、実践したことと、申し込む前に調べたことを分けて記録しています。</p>
+        <p><a href="../about/index.html">プロフィール・運営者情報を見る</a></p>
+        <ul class="social-links">
+          <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+          <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapper">
+      <p class="footer-title">40代からのAI副業ノート</p>
+      <p class="footer-intro">本業を持つ40代が、実践したAI活用・副業・確定申告を記録します。</p>
+      <nav aria-label="フッターナビ">
+        <ul class="footer-links">
+          <li><a href="../tax/index.html">確定申告・会計ソフト</a></li>
+          <li><a href="../ai-tools/index.html">AIツール・業務効率化</a></li>
+          <li><a href="../care-work/index.html">介護の働き方・転職</a></li>
+          <li><a href="../money/index.html">副業・お金の実践記</a></li>
+          <li><a href="../about/index.html">プロフィール</a></li>
+          <li><a href="../pr-policy/index.html">広告ポリシー</a></li>
+          <li><a href="../privacy/index.html">プライバシーポリシー</a></li>
+          <li><a href="../contact/index.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <ul class="social-links">
+        <li><a href="https://note.com/kaigo_ai_ojisan" target="_blank" rel="noopener noreferrer">note</a></li>
+        <li><a href="https://x.com/kaigoaiojisan" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.instagram.com/kaigo.ai.ojisan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="copyright">© 2026 40代からのAI副業ノート</p>
+    </div>
+  </footer>
+</body>
+</html>
